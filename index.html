@@ -243,6 +243,29 @@ select.input{appearance:auto}
 .code-row .input{flex:1}
 .code-row .btn{flex:0 0 auto}
 
+/* ===== Q79 风格：封面 / BIG WIN / 快捷按钮 / 悬浮客服 ===== */
+.game-cover.has-img{height:auto;aspect-ratio:1/1;padding:0;background:#0b1224}
+.game-cover.has-img img{width:100%;height:100%;object-fit:cover;display:block}
+.g-fav{position:absolute;right:7px;top:7px;width:24px;height:24px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(4,10,24,.5);color:#dbe5f5;display:grid;place-items:center;padding:0;line-height:0;z-index:2}
+.g-fav svg{width:13px;height:13px}
+.g-fav.on{color:#ffd76a;border-color:rgba(255,215,106,.55)}
+.bigwin{display:flex;align-items:center;gap:12px;border-radius:16px;padding:12px 16px;background:linear-gradient(100deg,#1b0b3a,#3b1178 45%,#7c2d12);border:1px solid rgba(255,214,106,.35);overflow:hidden;position:relative;cursor:pointer}
+.bigwin .bw-l{flex:0 0 auto;font-weight:900;font-size:19px;line-height:1;color:#ffd76a;text-shadow:0 2px 0 #7c2d12;letter-spacing:.5px;text-align:center}
+.bigwin .bw-l small{display:block;font-size:9.5px;color:#fff;letter-spacing:2px;font-weight:700;margin-top:2px}
+.bigwin .bw-n{font-size:22px;font-weight:900;color:#7dd3fc;text-shadow:0 0 18px rgba(56,189,248,.65);white-space:nowrap}
+.bigwin .bw-sub{font-size:11px;color:#e9d5ff;margin-left:auto;white-space:nowrap}
+.q-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.q-actions .qa-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:12px;border:1px solid rgba(125,211,252,.4);background:linear-gradient(180deg,#2563eb,#1d4ed8);color:#fff;font-weight:800;font-size:14px;box-shadow:0 8px 20px rgba(37,99,235,.35)}
+.q-actions .qa-btn.alt{background:linear-gradient(180deg,#0ea5e9,#0369a1);border-color:rgba(125,211,252,.45)}
+.q-actions .qa-btn svg{width:18px;height:18px;flex:0 0 18px}
+.q-actions .qa-btn span{white-space:nowrap}
+.float-cta{display:none}
+@media(max-width:980px){
+  .float-cta{display:flex;position:fixed;right:10px;bottom:132px;z-index:85;flex-direction:column;gap:9px}
+  .float-cta button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(125,211,252,.35);background:rgba(8,18,40,.88);color:#38bdf8;display:grid;place-items:center;box-shadow:0 8px 18px rgba(0,0,0,.4);padding:0}
+  .float-cta button svg{width:19px;height:19px}
+}
+
 /* ===== Toast ===== */
 #toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);z-index:999;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;opacity:0;transition:.25s}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -274,9 +297,15 @@ select.input{appearance:auto}
   .card{padding:14px;border-radius:14px}
   .card.tight{padding:12px}
   .card-title{font-size:13.5px;margin-bottom:10px}
-  .hero{padding:18px 16px;border-radius:16px}
-  .hero h1{font-size:20px}
-  .hero p{font-size:12.5px}
+  .hero{padding:16px 15px;border-radius:16px;background:linear-gradient(135deg,#0b2a6f 0%,#0a1a4a 55%,#071129 100%);border-color:rgba(56,189,248,.3)}
+  .hero h1{font-size:19px}
+  .hero p{font-size:12px;display:none}
+  .hero .h-kicker{margin-bottom:4px;font-size:10.5px}
+  .hero .h-actions{margin-top:10px;gap:8px}
+  .bigwin{padding:10px 12px;gap:10px}
+  .bigwin .bw-n{font-size:18px}
+  .bigwin .bw-sub{display:none}
+  .float-cta{bottom:120px}
   .stat{padding:12px;border-radius:12px}
   .stat .v{font-size:17px}
   .tabs{flex-wrap:nowrap;overflow-x:auto;padding:0 2px 2px;margin:0 -2px}
@@ -284,10 +313,24 @@ select.input{appearance:auto}
   .input{font-size:16px;padding:11px 12px}
   .btn{padding:10px 14px}
   .wallet-card{padding:14px}
-  .game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .game-cover{height:96px}
-  .game-meta{padding:8px 9px 10px}
-  .game-meta .g-name{font-size:12.5px}
+  .game-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 8px}
+  .game-card{background:transparent;border:none;border-radius:12px}
+  .game-card:hover{transform:none;box-shadow:none}
+  .game-cover{height:auto;aspect-ratio:1/1;border-radius:13px;overflow:hidden}
+  .game-cover .wm{font-size:26px}
+  .game-cover .hot-tag{font-size:9.5px;padding:1px 6px;left:6px;top:6px}
+  .game-meta{padding:5px 2px 8px;background:transparent;text-align:center}
+  .game-meta .g-name{font-size:11.5px;font-weight:600;color:#dbe7ff}
+  .game-meta .g-prov{display:none}
+  .tb-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;color:#6f86b8;font-size:10.5px;font-weight:600;background:none;border:none;min-width:0;position:relative}
+  .tb-item svg{width:20px;height:20px}
+  .tb-item.active{color:#38bdf8}
+  .tb-item.active:before{content:"";position:absolute;top:-7px;width:22px;height:3px;border-radius:99px;background:linear-gradient(90deg,#38bdf8,#2563eb)}
+  .tb-item.tb-center{flex:0 0 64px}
+  .tb-item.tb-center .tb-ic{width:46px;height:46px;border-radius:50%;margin-top:-18px;background:linear-gradient(135deg,#34d399,#16a34a 70%,#15803d);border:3px solid #0a1224;display:grid;place-items:center;color:#fff;box-shadow:0 8px 20px rgba(22,163,74,.5)}
+  .tb-item.tb-center .tb-ic svg{width:22px;height:22px}
+  .tb-item.tb-center span{color:#4ade80;margin-top:1px}
+  .tb-item.tb-center.active:before{display:none}
   .bank-card{padding:14px;min-height:104px}
   .bank-card .bc-no{font-size:15px;letter-spacing:1px}
   .coupon{flex-direction:column;align-items:flex-start}
@@ -370,6 +413,9 @@ const STR = {
   nav_agent:'代理中心|အေးဂျင့်စင်တာ',
   nav_promo:'营销中心|ပရိုမိုးရှင်းစင်တာ',
   nav_vip:'会员等级|VIP အဆင့်',
+  tab_discount:'优惠|ပရိုမိုးရှင်း',
+  invite_friends:'邀请好友|သူငယ်ချင်း ဖိတ်ပါ',
+  bigwin_sub:'实时爆奖|လက်ရှိဆုကြီး',
   nav_rewards:'任务与奖励|တာဝန်နှင့် ဆုလာဘ်',
   nav_security:'安全中心|လုံခြုံရေးစင်တာ',
   nav_download:'下载APP|App ဒေါင်းလုဒ်',
@@ -752,23 +798,33 @@ function t(k){ const a = STR[k]; if(!a) return k; return S.lang === 'zh' ? a.spl
 function L(o){ return o ? (S.lang === 'zh' ? o.zh : o.my) : ''; }
 
 /* ---------- 演示数据 ---------- */
+const IMG_BASE = 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/';
 const GAMES = [
-  {id:1, zh:'麻将胡了', my:'Mahjong Wins', cat:'slot', prov:'PG Soft', hot:true, c1:'#7c3aed', c2:'#ec4899', code:'MJ'},
-  {id:2, zh:'超级神鹰', my:'Super Eagle', cat:'slot', prov:'PG Soft', hot:true, c1:'#059669', c2:'#14b8a6', code:'SE'},
+  {id:101, zh:'麻将胡了1', my:'Mahjong Ways 1', cat:'slot', prov:'PG Soft', hot:true, img:IMG_BASE+'W5Whbi7N6oQw18xWgvXcr5u8nOD', c1:'#b45309', c2:'#dc2626', code:'MJ1'},
+  {id:102, zh:'寻宝水牛', my:'Fortune Ox', cat:'slot', prov:'PG Soft', hot:true, img:IMG_BASE+'LVtZbwViropOfExJROLcjN54n6w', c1:'#5b21b6', c2:'#7c3aed', code:'OX'},
+  {id:103, zh:'奥林匹斯之门：诸神', my:'Gates of Olympus: Gods', cat:'slot', prov:'Pragmatic Play', hot:true, img:IMG_BASE+'NqdkbSUmHo3JctxxSarcq5zInkb', c1:'#1e3a8a', c2:'#6d28d9', code:'OG'},
+  {id:104, zh:'幸运金币', my:'Lucky Coin', cat:'slot', prov:'PG Soft', hot:true, img:IMG_BASE+'M7nNb45JfoKItdxGSzHcbAm7nfe', c1:'#b91c1c', c2:'#f59e0b', code:'LC'},
+  {id:105, zh:'3 皇家野牛', my:'3 Royal Ox', cat:'slot', prov:'PG Soft', hot:true, img:IMG_BASE+'XTzKb7xX2oVQiSxd5xqc0DjVn8f', c1:'#78350f', c2:'#f59e0b', code:'RO'},
+  {id:106, zh:'黄金帝国', my:'Golden Empire', cat:'slot', prov:'PG Soft', hot:true, img:IMG_BASE+'Z8yubw4Xto4PkdxFJpqchalKnnb', c1:'#92400e', c2:'#fbbf24', code:'GE'},
+  {id:107, zh:'1000 奥林匹斯对决', my:'Gates of Olympus 1000', cat:'slot', prov:'Pragmatic Play', hot:true, img:IMG_BASE+'FMjZbxhvUoQ8EIxXPnlcYWrNndb', c1:'#312e81', c2:'#f59e0b', code:'O1K'},
+  {id:108, zh:'财神到 老虎机', my:'Caishen Wins', cat:'slot', prov:'PG Soft', hot:true, img:IMG_BASE+'GZ4UbXUivoruOixGNiacJnJknDd', c1:'#b91c1c', c2:'#facc15', code:'CW'},
+  {id:109, zh:'秦始皇', my:'Qin Shi Huang', cat:'slot', prov:'PG Soft', hot:true, img:IMG_BASE+'AfhubWwCzoJLQSxtO35cAGkcnSd', c1:'#1c1917', c2:'#ca8a04', code:'QSH'},
+  {id:1, zh:'麻将胡了', my:'Mahjong Wins', cat:'slot', prov:'PG Soft', hot:false, c1:'#7c3aed', c2:'#ec4899', code:'MJ'},
+  {id:2, zh:'超级神鹰', my:'Super Eagle', cat:'slot', prov:'PG Soft', hot:false, c1:'#059669', c2:'#14b8a6', code:'SE'},
   {id:3, zh:'财神到', my:'God of Fortune', cat:'slot', prov:'JDB', hot:false, c1:'#dc2626', c2:'#f59e0b', code:'GF'},
-  {id:4, zh:'糖果派对', my:'Candy Party', cat:'slot', prov:'PG Soft', hot:true, c1:'#db2777', c2:'#facc15', code:'CP'},
+  {id:4, zh:'糖果派对', my:'Candy Party', cat:'slot', prov:'PG Soft', hot:false, c1:'#db2777', c2:'#facc15', code:'CP'},
   {id:5, zh:'水果拉霸', my:'Fruit Slots', cat:'slot', prov:'Pragmatic Play', hot:false, c1:'#ea580c', c2:'#65a30d', code:'FS'},
   {id:6, zh:'星际探险', my:'Galaxy Quest', cat:'slot', prov:'Pragmatic Play', hot:false, c1:'#4338ca', c2:'#06b6d4', code:'GQ'},
-  {id:7, zh:'捕鱼大作战', my:'Ocean King', cat:'fish', prov:'JDB', hot:true, c1:'#1d4ed8', c2:'#22d3ee', code:'OK'},
+  {id:7, zh:'捕鱼大作战', my:'Ocean King', cat:'fish', prov:'JDB', hot:false, c1:'#1d4ed8', c2:'#22d3ee', code:'OK'},
   {id:8, zh:'龙王捕鱼', my:'Dragon King Fishing', cat:'fish', prov:'BBIN', hot:false, c1:'#0f766e', c2:'#6366f1', code:'DK'},
   {id:9, zh:'捕鱼季', my:'Fish Hunter', cat:'fish', prov:'BBIN', hot:false, c1:'#0e7490', c2:'#3b82f6', code:'FH'},
-  {id:10, zh:'足球', my:'Football', cat:'sports', prov:'SABA', hot:true, c1:'#047857', c2:'#84cc16', code:'FB'},
+  {id:10, zh:'足球', my:'Football', cat:'sports', prov:'SABA', hot:false, c1:'#047857', c2:'#84cc16', code:'FB'},
   {id:11, zh:'篮球', my:'Basketball', cat:'sports', prov:'IM Sport', hot:false, c1:'#c2410c', c2:'#f59e0b', code:'BK'},
   {id:12, zh:'欧冠联赛', my:'UEFA Champions League', cat:'sports', prov:'SABA', hot:false, c1:'#1d4ed8', c2:'#7c3aed', code:'UCL'},
   {id:13, zh:'电子竞技', my:'E-Sports', cat:'sports', prov:'BTi', hot:false, c1:'#be123c', c2:'#7c3aed', code:'ES'},
-  {id:14, zh:'视频扑克 · Jacks or Better', my:'Video Poker · Jacks or Better', cat:'poker', prov:'Evolution', hot:true, c1:'#a16207', c2:'#78350f', code:'JB'},
+  {id:14, zh:'视频扑克 · Jacks or Better', my:'Video Poker · Jacks or Better', cat:'poker', prov:'Evolution', hot:false, c1:'#a16207', c2:'#78350f', code:'JB'},
   {id:15, zh:'视频扑克 · Deuces Wild', my:'Video Poker · Deuces Wild', cat:'poker', prov:'Evolution', hot:false, c1:'#166534', c2:'#052e16', code:'DW'},
-  {id:16, zh:'即开刮刮乐', my:'Instant Scratch', cat:'scratch', prov:'Pragmatic Play', hot:true, c1:'#be123c', c2:'#f97316', code:'IS'},
+  {id:16, zh:'即开刮刮乐', my:'Instant Scratch', cat:'scratch', prov:'Pragmatic Play', hot:false, c1:'#be123c', c2:'#f97316', code:'IS'},
   {id:17, zh:'黄金刮刮卡', my:'Golden Scratch', cat:'scratch', prov:'JDB', hot:false, c1:'#ca8a04', c2:'#f59e0b', code:'GS'},
   {id:18, zh:'幸运数字', my:'Lucky Numbers', cat:'scratch', prov:'BBIN', hot:false, c1:'#6d28d9', c2:'#2563eb', code:'LN'}
 ];
@@ -979,6 +1035,7 @@ const S = {
   ],
   withdrawals: WITHDRAWS.slice(),
   claimed:{weekly:false, monthly:false, upgrade:true, rescue:false},
+  fav:{},
   ui:{},
   apiLog:[]
 };
@@ -1000,6 +1057,7 @@ function setTab(page, tab){ S.ui[page] = tab; render(); }
 function toggleLang(){ S.lang = S.lang === 'zh' ? 'my' : 'zh'; render(); }
 function togglePwd(id){ const el = document.getElementById(id); if(!el) return; el.type = el.type === 'password' ? 'text' : 'password'; }
 function copyText(txt){ try{ navigator.clipboard.writeText(txt); }catch(e){} toast(t('copied')); }
+function toggleFav(id){ S.fav[id] = !S.fav[id]; render(); }
 
 /* 路由所需的页面函数在下方定义（函数声明会提升） */
 
@@ -1043,21 +1101,32 @@ function shell(route, inner){
       '</header>' +
       '<main class="content">' + inner + '</main>' +
     '</div>' +
+    '<div class="float-cta">' +
+      '<button onclick="toast(\'' + t('demo_toast') + '\')" title="客服"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></button>' +
+      '<button onclick="toast(\'' + t('demo_toast') + '\')" title="Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>' +
+      '<button onclick="toast(\'' + t('demo_toast') + '\')" title="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg></button>' +
+      '<button onclick="toast(\'' + t('demo_toast') + '\')" title="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></button>' +
+    '</div>' +
     '<nav class="tabbar">' + tabbarHtml(route) + '</nav>' +
   '</div>';
 }
 function tabbarHtml(route){
-  const mineRoutes = ['wallet','withdraw','records','reports','promo','vip','rewards','security','download','mine'];
+  const tdm = route === 'promo' && S.ui.promo === 'messages';
+  const tdp = route === 'promo' && !tdm;
   const tabs = [
-    ['home','home','nav_home'],
-    ['games','game','nav_games'],
-    ['deposit','plus','top_deposit'],
-    ['agent','users','nav_agent'],
-    ['mine','users','mine']
+    ['home','home','nav_home','',''],
+    ['promo','mega','tab_discount',tdp ? ' active' : '','setTab(\'promo\',\'activities\')'],
+    ['agent','users','invite_friends',' tb-center',''],
+    ['promo','bell','tab_messages',tdm ? ' active' : '','setTab(\'promo\',\'messages\')'],
+    ['vip','crown','nav_vip',(route === 'vip' ? ' active' : ''),'']
   ];
-  const activeKey = route === 'game' ? 'games' : (mineRoutes.indexOf(route) >= 0 ? 'mine' : route);
   return tabs.map(function(tb){
-    return '<button class="tb-item' + (activeKey === tb[0] ? ' active' : '') + '" onclick="go(\'#/' + tb[0] + '\')">' + icon(tb[1]) + '<span>' + t(tb[2]) + '</span></button>';
+    if(tb[3] === ' tb-center'){
+      return '<button class="tb-item tb-center" onclick="go(\'#/' + tb[0] + '\')"><span class="tb-ic">' + icon(tb[1]) + '</span><span>' + t(tb[2]) + '</span></button>';
+    }
+    const act = tb[3] || '';
+    const oc = tb[5] ? tb[5] : ('go(\'#/' + tb[0] + '\')');
+    return '<button class="tb-item' + act + '" onclick="' + oc + '">' + icon(tb[1]) + '<span>' + t(tb[2]) + '</span></button>';
   }).join('');
 }
 
@@ -1159,33 +1228,52 @@ function stBadge(st){
   return '<span class="badge ' + (map[st] || 'b-gray') + '">' + t(st) + '</span>';
 }
 function gameCard(g){
-  return '<div class="game-card" onclick="go(\'#/game/' + g.id + '\')">' +
-    '<div class="game-cover" style="background:linear-gradient(135deg,' + g.c1 + ',' + g.c2 + ')">' +
-      '<span class="ring a"></span><span class="ring b"></span>' +
-      (g.hot ? '<span class="hot-tag">' + t('hot') + '</span>' : '') +
-      '<span class="wm">' + g.code + '</span>' +
-    '</div>' +
+  const fav = S.fav && S.fav[g.id];
+  const favBtn = '<button class="g-fav' + (fav ? ' on' : '') + '" onclick="event.stopPropagation();toggleFav(' + g.id + ')" aria-label="fav"><svg viewBox="0 0 24 24" fill="' + (fav ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>';
+  const cover = g.img
+    ? '<div class="game-cover has-img"><img src="' + g.img + '" alt="' + esc(L(g)) + '" decoding="async">' + favBtn + '</div>'
+    : '<div class="game-cover" style="background:linear-gradient(135deg,' + g.c1 + ',' + g.c2 + ')">' +
+        '<span class="ring a"></span><span class="ring b"></span>' +
+        (g.hot ? '<span class="hot-tag">' + t('hot') + '</span>' : '') +
+        '<span class="wm">' + g.code + '</span>' + favBtn +
+      '</div>';
+  return '<div class="game-card" onclick="go(\'#/game/' + g.id + '\')">' + cover +
     '<div class="game-meta"><div class="g-name">' + esc(L(g)) + '</div><div class="g-prov"><span>' + esc(g.prov) + '</span><span>' + t('cat_' + g.cat) + '</span></div></div>' +
   '</div>';
 }
 
 /* ===================== 首页 ===================== */
 function viewHome(){
-  const hot = GAMES.filter(g => g.hot).slice(0, 6);
+  const hot = GAMES.filter(g => g.img);
   const entries = [
     ['games','game','entry_games'], ['agent','users','entry_agent'], ['vip','crown','entry_vip'], ['rewards','gift','entry_rewards'],
-    ['records','doc','entry_records'], ['security','shield','entry_security'], ['download','download','entry_download'], ['promo','mega','entry_promo']
+    ['records','doc','entry_records'], ['security','shield','entry_security'], ['download','download','entry_download'], ['mine','users','my_profile']
   ];
   let html = '';
+  html += '<div class="q-actions">' +
+    '<button class="qa-btn" onclick="go(\'#/deposit\')">' + icon('plus') + '<span>' + t('top_deposit') + '</span></button>' +
+    '<button class="qa-btn alt" onclick="go(\'#/withdraw\')">' + icon('down') + '<span>' + t('top_withdraw') + '</span></button>' +
+  '</div>';
   html += '<div class="hero">' +
     '<div class="h-kicker">' + t('home_kicker') + ' · ' + S.user.name + '</div>' +
     '<h1>' + t('home_welcome') + '</h1>' +
     '<p>' + t('home_welcome_sub') + '</p>' +
     '<div class="h-actions">' +
       '<button class="btn btn-gold" onclick="go(\'#/deposit\')">' + icon('plus') + '<span>' + t('top_deposit') + '</span></button>' +
-      '<button class="btn btn-ghost" onclick="go(\'#/withdraw\')">' + icon('down') + '<span>' + t('top_withdraw') + '</span></button>' +
       '<button class="btn btn-ghost" onclick="go(\'#/games\')">' + icon('game') + '<span>' + t('entry_games') + '</span></button>' +
+      '<button class="btn btn-ghost" onclick="go(\'#/wallet\')">' + icon('wallet') + '<span>' + t('nav_wallet') + '</span></button>' +
     '</div>' +
+  '</div>';
+
+  html += '<div class="bigwin" onclick="go(\'#/games\')">' +
+    '<div class="bw-l">BIG<br>WIN<small>JACKPOT</small></div>' +
+    '<div class="bw-n">¥104,607,025.66</div>' +
+    '<div class="bw-sub">' + t('bigwin_sub') + '</div>' +
+  '</div>';
+
+  html += '<div class="card">' +
+    '<div class="card-title"><span>' + t('home_hot') + '</span><button class="btn btn-ghost btn-sm" onclick="go(\'#/games\')">' + t('view_all') + ' →</button></div>' +
+    '<div class="game-grid">' + hot.map(gameCard).join('') + '</div>' +
   '</div>';
 
   html += '<div class="grid g4">' +
@@ -1199,11 +1287,6 @@ function viewHome(){
     '<div class="row wrap" style="gap:8px 18px">' +
       NOTICES.slice(0, 2).map(n => '<div class="row small"><span class="badge b-gold">' + n.date + '</span><span class="muted">' + esc(S.lang === 'zh' ? n.zh : n.my) + '</span></div>').join('') +
     '</div></div>';
-
-  html += '<div class="card">' +
-    '<div class="card-title"><span>' + t('home_hot') + '</span><button class="btn btn-ghost btn-sm" onclick="go(\'#/games\')">' + t('view_all') + ' →</button></div>' +
-    '<div class="game-grid">' + hot.map(gameCard).join('') + '</div>' +
-  '</div>';
 
   html += '<div class="card"><div class="card-title"><span>' + t('home_entries') + '</span></div><div class="grid g4">' +
     entries.map(e => '<div class="stat" style="cursor:pointer" onclick="go(\'#/' + e[0] + '\')"><div class="k">' + icon(e[1]) + '<span>' + t(e[2]) + '</span></div><div class="v" style="font-size:14px;font-weight:600;color:#dbe5f5">' + t(e[2]) + ' →</div></div>').join('') +
